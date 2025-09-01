@@ -4,4 +4,14 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+    server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5100', // your backend server
+        changeOrigin: true,
+        secure: false,
+        //rewrite: (path) => path.replace(/^\/api/, ''), // optional, remove /api prefix if backend doesn’t expect it
+      },
+    },
+  },
 })
